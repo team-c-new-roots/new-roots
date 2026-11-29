@@ -40,6 +40,7 @@ interface RequestAnswers {
   importance: Record<RatedTopic, Importance>
   incomeWeekly: number
   home: Pick<ScoreRequest, 'bedrooms' | 'dwelling_type'>
+  places: string[]
 }
 
 export function toScoreRequest(answers: RequestAnswers): ScoreRequest {
@@ -54,11 +55,15 @@ export function toScoreRequest(answers: RequestAnswers): ScoreRequest {
       Affordability: 'very important',
       Education: LEVELS[importance.Education],
       Healthcare: LEVELS[importance.Healthcare],
+      Essentials: LEVELS[importance.Essentials],
       Safety: LEVELS[importance.Safety],
       Transport: LEVELS[importance.Transport],
       Language: answers.censusLanguage ? LEVELS[importance.Language] : 'not important',
       Community: LEVELS[importance.Community],
+      // only with a place to get to, otherwise there's nothing to score
+      ...(answers.places.length ? { Commute: LEVELS[importance.Commute] } : {}),
     },
+    ...(answers.places.length ? { key_places: [...answers.places] } : {}),
   }
 }
 
@@ -77,10 +82,12 @@ const COLUMN: Record<TopicName, keyof ResultRow> = {
   Affordability: 'affordability_score',
   Education: 'education_score',
   Healthcare: 'healthcare_score',
+  Essentials: 'essentials_score',
   Safety: 'safety_score',
   Transport: 'transport_score',
   Language: 'language_score',
   Community: 'community_score',
+  Commute: 'commute_score',
 }
 
 function asNumber(value: unknown): number | null {
@@ -167,10 +174,12 @@ export function scoreSuburbs(
       affordability_cap: null,
       education_score: null,
       healthcare_score: null,
+      essentials_score: null,
       safety_score: null,
       transport_score: null,
       language_score: null,
       community_score: null,
+      commute_score: null,
       overall_score: null,
       overall_rank: null,
       selected_home: null,

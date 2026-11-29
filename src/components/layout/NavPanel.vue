@@ -5,6 +5,8 @@ import { X } from '@lucide/vue'
 import type { NavLink } from '@/composables/useNavLinks'
 import { useAnswersStore } from '@/stores/answers'
 import ClearDetailsButton from './ClearDetailsButton.vue'
+import SaveToggle from './SaveToggle.vue'
+import ThemePicker from '@/components/ui/ThemePicker.vue'
 
 /* the menu panel. a native <dialog> with showModal(), not a hand-rolled
    drawer, so the page behind goes inert and Escape closes it for free.
@@ -75,8 +77,20 @@ function onClick(event: MouseEvent) {
         </ul>
       </nav>
 
-      <div v-if="answers.hasAnswers" class="nav-panel__footer">
-        <ClearDetailsButton class="btn--block" @cleared="leave" />
+      <div class="nav-panel__footer">
+        <ThemePicker id="menu-theme" />
+        <!-- two groups, how it looks and what happens to your answers. Save
+             is here too so it can be turned off from any page (US 2.7) -->
+        <div
+          v-if="answers.hasAnswers"
+          class="nav-panel__details"
+          role="group"
+          aria-labelledby="menu-details"
+        >
+          <p id="menu-details" class="legend-heading">{{ t('nav.yourDetails') }}</p>
+          <SaveToggle variant="pill" />
+          <ClearDetailsButton class="btn--block" @cleared="leave" />
+        </div>
       </div>
     </div>
   </dialog>
@@ -149,7 +163,7 @@ function onClick(event: MouseEvent) {
   align-items: center;
   min-height: 3.25rem;
   border-bottom: 1px solid var(--nr-line);
-  color: var(--nr-wine);
+  color: var(--nr-wine-text);
   font-size: 1.125rem;
   font-weight: 700;
   text-decoration: none;
@@ -163,7 +177,39 @@ function onClick(event: MouseEvent) {
 }
 
 .nav-panel__footer {
+  display: grid;
+  gap: 0.75rem;
   margin-top: auto;
   padding-top: 1.5rem;
+}
+
+/* the theme options stacked, one per row, since the panel is narrow. full
+   width and the same height as Save and Clear, so the footer reads as one
+   column of pills in two groups */
+.nav-panel__footer :deep(.choice-group__options) {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.nav-panel__footer :deep(.choice),
+.nav-panel__footer :deep(.choice__body) {
+  width: 100%;
+}
+
+.nav-panel__footer :deep(.choice__body),
+.nav-panel__footer :deep(.btn) {
+  justify-content: center;
+  min-height: 3rem;
+  padding-block: 0.5rem;
+}
+
+.nav-panel__details {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.nav-panel__details .legend-heading {
+  margin: 0;
 }
 </style>

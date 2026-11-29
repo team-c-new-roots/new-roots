@@ -13,7 +13,7 @@ defineProps<{
   // why it isn't counted, when it isn't
   note?: string
   icon?: Component
-  // tighter rows for the map panel, so all seven fit beside the map
+  // tighter rows for the map panel, so all eight fit beside the map
   compact?: boolean
 }>()
 
@@ -87,7 +87,7 @@ const { t } = useI18n()
   display: block;
   height: 100%;
   border-radius: var(--nr-radius-pill);
-  background: var(--nr-wine);
+  background: var(--nr-fill);
 }
 
 /* not counted, so the bar steps back and the note says why */

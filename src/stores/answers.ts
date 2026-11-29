@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 import type {
   AdultIncome,
   HomeType,
+  IncomeAnswers,
   Importance,
   IncomeSource,
   PayPeriod,
@@ -10,17 +11,21 @@ import type {
   SchoolNeed,
   YesNo,
 } from '@/types'
-import { blankAdult, estimateBudget } from '@/services/budget'
+import { blankAdult, budgetParts, estimateBudget } from '@/services/budget'
 import { homeRequest, suggestBedrooms } from '@/services/household'
 import { DEFAULT_IMPORTANCE } from '@/data/topics'
 import { ENGLISH } from '@/data/languages'
+import type { SavedAnswers } from '@/services/saved'
 
-/* everything someone tells New Roots lives here and only here. memory only,
-   never localStorage or sessionStorage, so closing the tab really does
-   forget it. on a shared phone that matters more than surviving a refresh */
+/* everything someone tells New Roots lives here. memory only, unless they
+   choose Save (US 2.7, see stores/saved), so by default closing
+   the tab really does forget it. on a shared phone that matters more than
+   surviving a refresh */
 
-// US 2.4, the summary holds up to three suburbs
-export const SHORTLIST_MAX = 3
+// US 2.4, the summary holds up to five suburbs and starts with the top three.
+// five still prints on one A4 page, and leaves room for their own picks
+export const SHORTLIST_MAX = 5
+export const SHORTLIST_START = 3
 
 export const useAnswersStore = defineStore('answers', () => {
   const adults = ref(1)
@@ -72,6 +77,9 @@ export const useAnswersStore = defineStore('answers', () => {
   // the data team's name for a language found by searching, to show it back
   const communityLanguageLabel = ref<string | null>(null)
   const importance = reactive<Record<RatedTopic, Importance>>({ ...DEFAULT_IMPORTANCE })
+  // US 4.2, suburb ids of up to two places they need to get to, like work or
+  // an English class. a suburb, never an address
+  const places = ref<string[]>([])
   // null means follow the default, which depends on whether there are children
   const chosenSchoolNeed = ref<SchoolNeed | null>(null)
 
@@ -95,20 +103,22 @@ export const useAnswersStore = defineStore('answers', () => {
     },
   })
 
-  const budget = computed(() =>
-    estimateBudget({
-      source: incomeSource.value,
-      incomes: incomes.value,
-      familyTax: familyTax.value,
-      wageAmount: wageAmount.value,
-      wagePeriod: wagePeriod.value,
-      adults: adults.value,
-      children: children.value,
-      couple: couple.value,
-      teens: teens.value,
-      youngestUnderFive: youngestUnderFive.value,
-    }),
-  )
+  const incomeAnswers = computed<IncomeAnswers>(() => ({
+    source: incomeSource.value,
+    incomes: incomes.value,
+    familyTax: familyTax.value,
+    wageAmount: wageAmount.value,
+    wagePeriod: wagePeriod.value,
+    adults: adults.value,
+    children: children.value,
+    couple: couple.value,
+    teens: teens.value,
+    youngestUnderFive: youngestUnderFive.value,
+  }))
+
+  const budget = computed(() => estimateBudget(incomeAnswers.value))
+  // the same sum line by line, for "how we worked this out" (US 1.1)
+  const budgetLines = computed(() => budgetParts(incomeAnswers.value))
 
   // the results only make sense once there's a budget
   const incomeDone = computed(() => budget.value !== null)
@@ -142,6 +152,7 @@ export const useAnswersStore = defineStore('answers', () => {
       communityLanguage.value !== null ||
       chosenSchoolNeed.value !== null ||
       shortlist.value !== null ||
+      places.value.length > 0 ||
       (Object.keys(DEFAULT_IMPORTANCE) as RatedTopic[]).some(
         (topic) => importance[topic] !== DEFAULT_IMPORTANCE[topic],
       ),
@@ -150,7 +161,7 @@ export const useAnswersStore = defineStore('answers', () => {
   // the suburbs in the summary: their own list once they've changed it,
   // otherwise the top three
   function summaryIds(topThree: string[]): string[] {
-    return shortlist.value ?? topThree.slice(0, SHORTLIST_MAX)
+    return shortlist.value ?? topThree.slice(0, SHORTLIST_START)
   }
 
   // the first change starts their list from the top three, so nothing they
@@ -165,6 +176,56 @@ export const useAnswersStore = defineStore('answers', () => {
     if (current.length >= SHORTLIST_MAX) return false
     shortlist.value = [...current, id]
     return true
+  }
+
+  // a plain copy for Save
+  function snapshot(): SavedAnswers {
+    return {
+      adults: adults.value,
+      children: children.value,
+      chosenBedrooms: chosenBedrooms.value,
+      homeType: homeType.value,
+      incomeSource: incomeSource.value,
+      incomes: incomes.value.map((income) => ({ ...income })),
+      familyTax: familyTax.value,
+      wageAmount: wageAmount.value,
+      wagePeriod: wagePeriod.value,
+      couple: couple.value,
+      teens: teens.value,
+      youngestUnderFive: youngestUnderFive.value,
+      communityLanguage: communityLanguage.value,
+      communityLanguageLabel: communityLanguageLabel.value,
+      importance: { ...importance },
+      places: [...places.value],
+      chosenSchoolNeed: chosenSchoolNeed.value,
+      shortlist: shortlist.value ? [...shortlist.value] : null,
+    }
+  }
+
+  // back from storage, already checked by cleanAnswers. adults and children
+  // go first, their watchers reset the incomes and family tax
+  function restore(saved: SavedAnswers) {
+    adults.value = saved.adults
+    children.value = saved.children
+    incomes.value = Array.from(
+      { length: saved.adults },
+      (_, index) => saved.incomes[index] ?? blankAdult(),
+    )
+    chosenBedrooms.value = saved.chosenBedrooms
+    homeType.value = saved.homeType
+    incomeSource.value = saved.incomeSource
+    familyTax.value = saved.familyTax
+    wageAmount.value = saved.wageAmount
+    wagePeriod.value = saved.wagePeriod
+    couple.value = saved.couple
+    teens.value = saved.teens
+    youngestUnderFive.value = saved.youngestUnderFive
+    communityLanguage.value = saved.communityLanguage
+    communityLanguageLabel.value = saved.communityLanguageLabel
+    Object.assign(importance, saved.importance)
+    places.value = saved.places
+    chosenSchoolNeed.value = saved.chosenSchoolNeed
+    shortlist.value = saved.shortlist
   }
 
   function clear() {
@@ -185,9 +246,11 @@ export const useAnswersStore = defineStore('answers', () => {
     Object.assign(importance, DEFAULT_IMPORTANCE)
     chosenSchoolNeed.value = null
     shortlist.value = null
+    places.value = []
   }
 
   return {
+    places,
     adults,
     children,
     chosenBedrooms,
@@ -210,12 +273,15 @@ export const useAnswersStore = defineStore('answers', () => {
     bedrooms,
     schoolNeed,
     budget,
+    budgetLines,
     incomeDone,
     home,
     censusLanguage,
     hasAnswers,
     summaryIds,
     toggleShortlist,
+    snapshot,
+    restore,
     clear,
   }
 })

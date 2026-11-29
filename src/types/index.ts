@@ -14,9 +14,20 @@ export type YesNo = 'yes' | 'no'
 // the languages the language community step offers. each maps to its census name
 export type CommunityLanguage = 'dari' | 'hazaraghi' | 'persian' | 'arabic' | 'pashto' | 'dinka'
 
-// the seven topics the scoring module uses, spelt the way the backend spells them
+// the eight topics the app scores, spelt the way the backend spells them.
+// Essentials (nearby services) is added by the export, the rest are the module's
 export type TopicName =
-  'Affordability' | 'Education' | 'Healthcare' | 'Safety' | 'Transport' | 'Language' | 'Community'
+  | 'Affordability'
+  | 'Education'
+  | 'Healthcare'
+  | 'Essentials'
+  | 'Safety'
+  | 'Transport'
+  | 'Language'
+  | 'Community'
+  // US 4.2, travel time to the places the household picks. only scored once
+  // they pick one, from the travel files rather than the OBT
+  | 'Commute'
 
 // affordability isn't rated, suburbs within budget always come first (US 2.2)
 export type RatedTopic = Exclude<TopicName, 'Affordability'>
@@ -52,6 +63,14 @@ export interface BudgetEstimate {
   incomeWeekly: number
   rentAssistanceWeekly: number
 }
+
+// one line of the budget breakdown, in dollars a week. payments include
+// their energy supplement, family tax benefit is parts A and B together
+export type BudgetPart =
+  | { kind: 'payment'; adult: number; payment: 'jobseeker' | 'parenting' | 'other'; weekly: number }
+  | { kind: 'familyTax'; weekly: number }
+  | { kind: 'rentAssistance'; weekly: number }
+  | { kind: 'wage'; weekly: number; amount: number; period: PayPeriod }
 
 // the home the rent figures describe, after fitting the request to what the
 // rental report publishes

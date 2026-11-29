@@ -12,7 +12,25 @@ import appData from '../../../public/data/app-data.json'
 import languageIndex from '../../../public/data/languages/index.json'
 import parity from './fixtures/scoring-parity.json'
 
-const data = appData as unknown as AppData
+/* the export swaps a few rents that Gold doesn't (scripts/rent_outliers.py),
+   so put Gold's own figures back first. the test is that the
+   browser scores like the module given the same figures */
+function asGold(exported: AppData): AppData {
+  const suburbs = exported.suburbs.map((row) => ({ ...row }))
+  const byId = new Map(suburbs.map((row) => [row.suburb_id, row]))
+  for (const swap of exported.rentOverrides ?? []) {
+    const row = byId.get(swap.suburb_id)!
+    Object.assign(row, {
+      [`rent_${swap.home}_value`]: swap.own,
+      [`rent_${swap.home}_score`]: swap.ownScore,
+      [`rent_${swap.home}_ranking`]: swap.ownRanking,
+      [`rent_${swap.home}_infilling_method`]: swap.ownMethod,
+    })
+  }
+  return { ...exported, suburbs }
+}
+
+const data = asGold(appData as unknown as AppData)
 
 // the exported language files, read the way the app finds them, through the index
 const files = import.meta.glob<LanguageFile>('../../../public/data/languages/*.json', {
@@ -40,7 +58,13 @@ function browserValue(row: ResultRow | undefined, key: string): number | string 
 }
 
 describe('matches the scoring module for every suburb', () => {
-  for (const { household, expected } of fixture.cases) {
+  for (const { household: made, expected } of fixture.cases) {
+    // the fixture was made before nearby services (US 4.3) was a topic. at
+    // not important it carries no weight, so everything else has to match
+    const household: ScoreRequest = {
+      ...made,
+      topic_importance: { ...made.topic_importance, Essentials: 'not important' },
+    }
     it(`${household.selected_language}, ${household.bedrooms}-bed ${household.dwelling_type}, $${household.income} a week`, () => {
       const language = languageFile(household.selected_language!)
       const rows = new Map(
@@ -136,6 +160,7 @@ const request: ScoreRequest = {
     Affordability: 'very important',
     Education: 'important',
     Healthcare: 'important',
+    Essentials: 'important',
     Safety: 'not important',
     Transport: 'important',
     Language: 'important',
@@ -244,6 +269,8 @@ describe('the rest of the rules', () => {
       importance: {
         Education: 'very',
         Healthcare: 'important',
+        Essentials: 'important',
+        Commute: 'important',
         Transport: 'not',
         Language: 'very',
         Community: 'important',
@@ -251,10 +278,14 @@ describe('the rest of the rules', () => {
       },
       incomeWeekly: 700,
       home: { bedrooms: 1, dwelling_type: 'flat' },
+      places: [],
     })
     expect(sent.topic_importance.Affordability).toBe('very important')
     expect(sent.topic_importance.Language).toBe('not important')
     expect(sent.topic_importance.Education).toBe('very important')
+    // no place to get to, so travel time isn't sent at all (US 4.2)
+    expect(sent.topic_importance.Commute).toBeUndefined()
+    expect(sent.key_places).toBeUndefined()
   })
 
   it('ranks all 572 suburbs from the real data in well under a frame', () => {

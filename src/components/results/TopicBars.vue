@@ -6,7 +6,7 @@ import type { SuburbResult } from '@/services/results'
 import { TOPICS } from '@/data/topics'
 import ScoreBar from '@/components/ui/ScoreBar.vue'
 
-/* a score out of 100 for each of the seven topics, with icons, like the
+/* a score out of 100 for each of the eight topics, with icons, like the
    data team's map panel. every score shows. a topic that doesn't count for
    this household says so under its bar, and a missing figure says why */
 
@@ -19,8 +19,11 @@ const props = defineProps<{
 
 const { t } = useI18n()
 
+// travel time only exists once they've picked a place to get to (US 4.2)
 const rows = computed(() =>
-  TOPICS.map((topic) => {
+  TOPICS.filter(
+    (topic) => topic.id !== 'Commute' || typeof props.suburb.row.commute_score === 'number',
+  ).map((topic) => {
     const raw = props.suburb.row[topic.score]
     const score = typeof raw === 'number' ? Math.round(raw) : null
     let note: string | undefined

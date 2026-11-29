@@ -1,5 +1,6 @@
-// every word on screen lives here. a translation is a copy of this file with
-// the same keys, reviewed by a fluent speaker before it goes live.
+// every word on screen lives here. the other languages are machine translated
+// copies in src/i18n/locales. only ever edit English, then npm run test:unit
+// lists the translations that need redoing
 // vue-i18n treats { } @ $ | as syntax, so amounts come in through {placeholders}
 
 export default {
@@ -16,6 +17,7 @@ export default {
     dismiss: 'Dismiss',
   },
   nav: {
+    yourDetails: 'Your details',
     label: 'Main menu',
     intro: 'Intro',
     findSuburbs: 'Find suburbs',
@@ -24,6 +26,13 @@ export default {
     support: 'Get support',
     howItWorks: 'How it works',
     privacy: 'Privacy',
+    accessibility: 'Accessibility',
+  },
+  theme: {
+    legend: 'Theme',
+    default: 'Default',
+    dark: 'Dark',
+    contrast: 'High contrast',
   },
   footer: {
     label: 'Footer',
@@ -45,11 +54,27 @@ export default {
     aboutHeading: 'About New Roots',
     legal:
       '© {year} New Roots, Team C. A student project for Monash University ITO5002, and not part of any government department. Figures come from open government data, with dates shown beside them. Support service numbers are real.',
+    updated: 'Data last updated {date}.',
+    wcag: 'Built to meet WCAG 2.2 level AA.',
+  },
+  save: {
+    button: 'Save',
+    // read out after Save, so a screen reader hears what it saves and where
+    buttonMore: 'my answers on this device',
+    title: 'Save your answers on this device?',
+    body: 'Your answers and summary will stay in this browser so you can come back to them, even after a refresh. Anyone who uses this device can see them, so don’t save on a shared phone or computer. They’re never sent to us, and they’re removed 30 days after your last visit.',
+    confirm: 'Save',
+    cancel: 'Don’t save',
+    saved: 'Saved on this device. Select Save again to stop saving.',
+    stopped: 'No longer saved on this device.',
+    failed: 'This browser won’t let us save. Your answers stay until you close the tab.',
+    back: 'Your answers are saved on this device.',
+    backLink: 'See your suburbs',
   },
   clear: {
     button: 'Clear my details',
     title: 'Clear your details?',
-    body: 'This removes your answers and your saved suburbs from this phone or computer. You can’t undo it.',
+    body: 'This removes your answers and your saved suburbs from this device. You can’t undo it.',
     confirm: 'Clear my details',
     cancel: 'Keep my details',
   },
@@ -61,26 +86,46 @@ export default {
     pashto: 'Pashto',
     dinka: 'Dinka',
     hazaraghi: 'Hazaragi',
-    persian: 'Persian',
+    persian: 'Farsi',
+    chinese: 'Chinese (Simplified)',
+    burmese: 'Burmese',
+    tigrinya: 'Tigrinya',
+    amharic: 'Amharic',
+    somali: 'Somali',
+    swahili: 'Swahili',
+    tamil: 'Tamil',
+    nuer: 'Nuer',
+    vietnamese: 'Vietnamese',
+    oromo: 'Oromo',
   },
   languagePage: {
     title: 'Choose your language',
+    purpose: 'Find where you can afford to rent in Melbourne',
+    who: 'New Roots is a free guide for refugees and people seeking asylum looking for a first home. It works out the rent you can afford, then shows which suburbs fit your budget and your family.',
+    free: 'Free to use',
+    private: 'No account, nothing sent to us',
+    melbourne: 'Greater Melbourne',
     heading: 'What language do you speak?',
     lead: 'Choose one, and New Roots will appear in it.',
     more: 'More languages',
-    moreBody:
-      'We’re adding more languages. To get help in your language now, call TIS National on 131 450 and ask for an interpreter.',
+    moreLegend: 'More languages',
+    notListed: 'Don’t see your language?',
+    notListedBody:
+      'We’re working on adding more languages. To get help in your language now, call TIS National on 131 450 and ask for an interpreter.',
+    callTis: 'Call TIS National on 131 450',
     support: 'See support services',
     continue: 'Continue',
     changeAnytime: 'You can change your language at any time.',
   },
   languageNotice: {
     text: '{language} is coming soon. New Roots shows in English for now.',
+    machine:
+      'This page was translated automatically, so some words may be wrong. Check rent, payments and other important details with your caseworker or an interpreter.',
   },
   intro: {
     title: 'Welcome',
-    heading: 'Find a suburb that fits you',
-    lead: 'New Roots helps you choose where to start looking for your first home in Melbourne.',
+    heading: 'Find suburbs you can afford to rent in Melbourne',
+    lead: 'New Roots is for refugees and people seeking asylum looking for a first home in Greater Melbourne. Answer four short questions, and we’ll show you which suburbs fit your budget and your family.',
     doesHeading: 'What New Roots does',
     does1: 'Compares suburbs by rent for your home size',
     does2: 'Shows schools, English classes and your language community nearby',
@@ -89,13 +134,17 @@ export default {
     doesnt1: 'Doesn’t list homes for rent',
     doesnt2: 'Doesn’t give visa or legal advice',
     doesnt3: 'Isn’t part of any government department',
-    privacy: 'Nothing you enter is saved or shared, and you don’t need an account.',
+    doesnt4: 'Doesn’t cover places outside Greater Melbourne yet',
+    privacy:
+      'Nothing you enter is sent to us or saved, unless you choose to save it on this device. You don’t need an account.',
     privacyLink: 'Read our privacy page',
-    start: 'Start',
+    start: 'Find suburbs I can afford',
+    steps: '4 short steps, and no account needed.',
     helpNow: 'Need help now? See support services',
   },
   steps: {
     stepOf: 'Step {step} of {total}',
+    stepContinued: 'Step {step} of {total}, part 2',
     next: 'Next',
     back: 'Back',
     seeSuburbs: 'See my suburbs',
@@ -170,6 +219,24 @@ export default {
     ratesFrom: 'Payment rates from {date}.',
     howWorked: 'How we worked this out',
     budgetEmpty: 'Your rent budget shows here once you’ve answered.',
+    budgetFix: 'Fix the amount above to see your rent budget.',
+    notSure: 'Not sure which payment you get?',
+    centrelinkLink: 'Find out about payments on the Centrelink website',
+    // each says what to change, not just "enter dollars" (teacher feedback)
+    money: {
+      per: {
+        week: 'a week',
+        fortnight: 'a fortnight',
+        month: 'a month',
+      },
+      empty: 'Enter an amount, like 650.',
+      negative: 'Take out the minus sign. Enter the amount as a positive number, like 650.',
+      notNumber:
+        'Use numbers only, like 650 or 650.50. Leave out letters and symbols other than the dollar sign and commas.',
+      decimals: 'Use no more than 2 numbers after the decimal point, like 650.50.',
+      zero: 'Enter an amount more than 0, like 650.',
+      tooBig: 'That’s more than New Roots can work with. Enter an amount up to {max} {each}.',
+    },
     errors: {
       source: 'Choose how your household gets money',
       yourPayment: 'Choose which payment you get, or None of these',
@@ -180,9 +247,46 @@ export default {
       twoParenting:
         'Only one person in a couple can get Parenting Payment. Change Adult 1 or Adult 2.',
       familyTax: 'Choose whether your family gets Family Tax Benefit',
-      wage: 'Enter how much your household earns, in dollars',
+      wage: 'Enter how much your household earns from work, in dollars, like 650',
       couple: 'Choose whether two of the adults are a couple',
+      forAdult: 'Adult {n}: {message}',
     },
+  },
+  breakdown: {
+    title: 'How we worked out your budget',
+    close: 'Close',
+    lead: 'These are the amounts we counted for your household, each changed to dollars a week.',
+    caption: 'Your weekly income and rent budget',
+    what: 'What we counted',
+    perWeek: 'A week',
+    payments: {
+      jobseeker: 'JobSeeker',
+      parenting: 'Parenting Payment',
+      other: 'Another payment',
+    },
+    adultPayment: 'Adult {n}: {payment}',
+    energyNote: 'The most you can get, including the Energy Supplement',
+    otherNote: 'The amount you entered each fortnight, halved',
+    familyTax: 'Family Tax Benefit',
+    familyTaxNote: 'Parts A and B for {children}, including the Energy Supplement',
+    rentAssistance: 'Rent Assistance',
+    rentAssistanceNote:
+      'The most you can get, since Melbourne rents are usually high enough to reach it',
+    wage: 'Pay from work',
+    wageWeekly: 'The amount you entered each week',
+    wageFrom: {
+      fortnight: '{amount} a fortnight, halved',
+      month: '{amount} a month, times 12, then divided by 52',
+    },
+    total: 'Your household’s income',
+    share: '30% of your income',
+    shareNote: 'The Victorian Rental Report’s measure of an affordable rent',
+    budget: 'Your rent budget',
+    roundNote: 'Rounded to the nearest 10 dollars',
+    maxRates:
+      'Payments use the maximum Centrelink rates from {date}. If you get less than that, your budget will be lower.',
+    method: 'How New Roots works out every budget',
+    done: 'Done',
   },
   communityLanguage: {
     title: 'Which language does your family speak at home?',
@@ -220,6 +324,9 @@ export default {
   priorities: {
     title: 'What else matters to you?',
     lead: 'Your budget always counts most. These change the order of suburbs within it.',
+    importanceHeading: 'How much does each of these matter?',
+    schoolsHeading: 'Schools',
+    schoolsHint: 'This decides which school distances count under Schools and English classes.',
     schools: 'Which schools do you need nearby?',
     primary: 'Primary',
     secondary: 'Secondary',
@@ -234,6 +341,11 @@ export default {
     educationHint: 'Distance to the nearest schools and free English classes.',
     healthcare: 'Doctors and hospitals',
     healthcareHint: 'Distance to the nearest GP and hospital.',
+    essentials: 'Nearby services',
+    essentialsHint: 'How far it is to the nearest pharmacy, GP and Services Australia centre.',
+    commute: 'Travel time to your places',
+    commuteHint:
+      'Public transport time to the places you picked, arriving by 8:30 am on a weekday.',
     transport: 'Public transport',
     transportHint: 'Bus and tram stops nearby, and how far it is to a train station.',
     language: 'Language community',
@@ -255,6 +367,8 @@ export default {
     primary_school_proximity: 'Distance to a primary school',
     secondary_school_proximity: 'Distance to a secondary school',
     gp_proximity: 'Distance to a GP',
+    pharmacy_proximity: 'Distance to a pharmacy',
+    services_australia_proximity: 'Distance to a Services Australia centre',
     hospital_proximity: 'Distance to a hospital',
     bus_tram_stop_density: 'Bus and tram stops',
     train_station_proximity: 'Distance to a train station',
@@ -266,6 +380,11 @@ export default {
     house: '{beds}-bed house',
     flat: '{beds}-bed flat',
     either: '{beds}-bed home',
+    fivePlus: {
+      house: '5+ bedroom house',
+      flat: '5+ bedroom flat',
+      either: '5+ bedroom home',
+    },
     notes: {
       houseOneBed:
         'The rent data doesn’t cover 1-bed houses, so these figures are for 2-bed houses.',
@@ -274,6 +393,12 @@ export default {
       fivePlus:
         'The rent data stops at 4 bedrooms, so these figures are for 4-bed homes. Bigger homes usually cost more.',
     },
+  },
+  // more than one, for how many were newly leased (US 2.5)
+  homesMany: {
+    house: '{beds}‑bed houses',
+    flat: '{beds}‑bed flats',
+    either: '{beds}‑bed homes',
   },
   units: {
     people: '{n} person | {n} people',
@@ -289,6 +414,7 @@ export default {
     overBy: '{amount} over',
   },
   results: {
+    back: 'Back to step 4',
     title: 'Your top suburbs',
     edit: 'Edit answers',
     summaryLine: 'For {people}, {home}, about {budget} a week.',
@@ -332,6 +458,13 @@ export default {
     },
     showMore: 'Show more suburbs',
     print: 'Print summary',
+    fresh:
+      'Figures for Greater Melbourne, last updated {date}. Use them as a starting point, not the only source.',
+    tracker: 'Your summary: {count} of {max} suburbs.',
+    trackerRoom:
+      'Add one more with Add to my summary. | Add up to {n} more with Add to my summary.',
+    trackerFull: 'That’s the most it holds, so remove one to add another.',
+    seeSummary: 'See my summary',
     loading: 'Finding suburbs that fit',
     errorTitle: 'We couldn’t load your suburbs',
     errorNetwork: 'Check your internet connection, then try again.',
@@ -359,17 +492,120 @@ export default {
     },
     allSources: 'Every source and date',
     streets: 'Street map',
+    streetsTip: 'Roads and place names under the colours. Uses more data.',
+    tools: 'Map tools',
     clickToZoom: 'Click the map to zoom with the scroll wheel',
     notes:
       'Select a suburb to see its scores. Street map pictures come from OpenStreetMap and use more data.',
     boundariesCredit: 'Suburb boundaries © ABS',
     pick: 'Show a suburb',
+    pickTop: 'Your top {n}',
+    pickAll: 'All suburbs, A to Z',
+    pickRanked: '{name} (ranked {rank}, {status})',
     match: 'Match {score} out of 100',
     matchOutOf: 'out of 100 match',
     details: 'See details',
     notRanked: 'Not ranked',
     close: 'Close {suburb}',
     pickPrompt: 'Choose a suburb on the map, or from the list below the map, to see its scores.',
+    contrast: 'High contrast',
+    contrastTip: 'Stronger colours that are easier to tell apart.',
+    contrastOn: 'On',
+    contrastOff: 'Off',
+    contrastKey:
+      'High contrast colours, darker for a better match. Every suburb has a black and white edge, so it stands out from its neighbours.',
+  },
+  places: {
+    button: 'What’s nearby',
+    tip: 'Schools, GPs, parks and places of worship around a suburb.',
+    prompt: 'See schools, GPs, parks and places of worship around {suburb}.',
+    open: 'Show what’s nearby',
+    change: 'Change what’s shown',
+    shown: '{n} shown',
+    title: 'What’s near {suburb}',
+    hint: 'Inside {suburb} and up to {km} past its border. Nothing you choose here is saved.',
+    close: 'Close places',
+    allOf: 'All {group}',
+    worshipNote:
+      'Vicmap doesn’t list every place of worship, so some may be missing. These are hidden again when you leave this page.',
+    loading: 'Loading places',
+    error: 'The places didn’t load. Try again later.',
+    show: 'Show the map | Show 1 place | Show {n} places',
+    clear: 'Clear all',
+    list: 'List the {n} places on the map | List the place on the map | List the {n} places on the map',
+    distance: '{km} from the middle of {suburb}',
+    credit: 'Places: Vicmap, Geoscience Australia and Home Affairs',
+    groups: {
+      worship: 'Places of worship',
+      community: 'Libraries, community centres and halls',
+      health: 'Health',
+      education: 'Schools and English classes',
+      recreation: 'Parks and picnics',
+    },
+    types: {
+      church: 'Church',
+      mosque: 'Mosque',
+      synagogue: 'Synagogue',
+      gurdwara: 'Gurdwara (Sikh)',
+      mandir: 'Mandir (Hindu)',
+      vihara: 'Vihara (Buddhist)',
+      monastery: 'Monastery',
+      library: 'Library',
+      communityCentre: 'Community centre',
+      hall: 'Hall',
+      hospital: 'Hospital',
+      communityHealth: 'Community health centre',
+      gp: 'GP',
+      pharmacy: 'Pharmacy',
+      englishClass: 'Free English class (AMEP)',
+      primary: 'Primary school',
+      secondary: 'Secondary school',
+      primarySecondary: 'Primary and secondary school',
+      university: 'University',
+      tertiary: 'TAFE or college',
+      playground: 'Playground',
+      picnic: 'Picnic area',
+    },
+  },
+  dataNote: {
+    title: 'About these results',
+    hint: 'What the figures cover, how up to date they are, and their limits. Select to open.',
+    hintOpen: 'What the figures cover, how up to date they are, and their limits. Select to close.',
+    coverage:
+      'Covers {count} suburbs in Greater Melbourne only. Regional Victoria isn’t included yet.',
+    coverageShort: 'Covers suburbs in Greater Melbourne only.',
+    rents:
+      'Rents are medians from new leases over the past year, not homes for rent today. Some are estimates from the council area.',
+    updated: 'Data updated {date}.',
+    schedule: 'Rents update every quarter, and payment rates each March and September.',
+    startingPoint:
+      'Use New Roots as a starting point, not the only source. Check listings, and talk to a settlement worker or Centrelink before you decide.',
+    more: 'How often the data is updated',
+  },
+  nextSteps: {
+    title: 'What to do next',
+    pickTitle: 'Choose up to {max} suburbs',
+    pickBody:
+      'Your summary has {count} of {max}. Open a suburb to see why it ranks where it does, then add or remove it.',
+    pickBodyClosest:
+      'Your summary starts with the {count} suburbs closest to your budget. Open a suburb to see its details, then add or remove it.',
+    printTitle: 'Print or save your summary',
+    printBody:
+      'Take it to your caseworker or settlement worker. It has no names, addresses or visa details.',
+    readyTitle: 'Get your documents ready',
+    readyBody:
+      'Agents can ask for up to 2 documents that show who you are, and up to 2 that show you can pay, like payslips or Centrelink letters.',
+    readyLink: 'What agents can and can’t ask for',
+    searchTitle: 'Look for homes in your suburbs',
+    searchBody: 'Search each suburb on a rental website, and check each rent against your budget.',
+    tripTitle: 'Check the trip from each home',
+    tripBody:
+      'Our travel times go from suburb to suburb. Once you find a home you like, check the trip from its address to work, school or English class.',
+    tripPlanner: 'Transport Victoria journey planner',
+    helpTitle: 'Get help with applying',
+    helpBody:
+      'A settlement worker or Tenants Victoria can help with applications, bonds and your rights as a renter.',
+    helpLink: 'See housing support',
   },
   suburb: {
     title: 'Suburb details',
@@ -389,6 +625,7 @@ export default {
     rankOf: 'Ranked {rank} of {total}',
     rankHint: 'Compared with other Melbourne suburbs, where 1 is best.',
     dataBehind: 'The data behind it',
+    contents: 'On this page',
     rent: '{home} median {amount} a week',
     rentMissing: 'The Rental Report has no figure for this home in {suburb} yet.',
     rentSource: 'Rental Report, latest quarter',
@@ -426,20 +663,221 @@ export default {
     remove: 'Remove from my summary',
     added: '{suburb} added to your summary.',
     removed: '{suburb} removed from your summary.',
-    full: 'Your summary already has three suburbs. Remove one to add another.',
+    full: 'Your summary already has {max} suburbs, the most it holds. Remove one to add another.',
     notFound: 'We couldn’t find that suburb.',
+  },
+  moveIn: {
+    link: 'Move-in cost',
+    title: 'Move-in cost: up to {amount}',
+    titleOver: 'Move-in cost: at least {amount}',
+    basis:
+      'At the median rent, that’s a bond of {bond} plus up to {advance} rent in advance, each one month’s rent.',
+    over: 'Rent for this home is usually over {limit} a week, so the one month limits don’t apply and you could be asked for more.',
+    /* how much rent in advance can be asked for depends on how often rent is
+       paid: 14 days for weekly, one month for fortnightly or monthly (CAV).
+       the label is shown bold before the limit */
+    advanceMonthlyLabel: 'Rent paid fortnightly or monthly:',
+    advanceMonthly: 'up to one month’s rent in advance.',
+    advanceWeeklyLabel: 'Rent paid weekly:',
+    advanceWeekly: 'up to 14 days’ (2 weeks’) rent in advance.',
+    bondHelp: 'Bond and bond loan help',
+    bondBody:
+      'The bond isn’t a fee. It’s held by the Residential Tenancies Bond Authority, and you get it back at the end of the lease, less any agreed costs for unpaid rent or damage.',
+    bondLoan: 'Homes Victoria bond loans',
+    bondLoanBody:
+      'Homes Victoria lends people on low incomes the money for a bond, with no interest. You need to be an Australian permanent resident.',
+    limits:
+      'Limits used: when rent is {limit} a week or less, bond and rent in advance are each at most one month’s rent. Source: {cav}.',
+    summary: 'Move-in: up to {amount}',
+    summaryOver: 'Move-in: at least {amount}',
+    paper: 'Move-in: up to {amount} (bond plus one month’s rent in advance)',
+    paperOver: 'Move-in: at least {amount} (bond plus one month’s rent in advance)',
+    summaryNote:
+      'Bond and rent in advance are each capped at one month’s rent up to {limit} a week. Source: {cav}.',
+  },
+  keyPlaces: {
+    heading: 'Places you need to get to (optional)',
+    hint: 'Like your work or an English class. Pick the suburb it’s in, and we’ll show how long public transport takes from each suburb on a weekday morning. We never ask for an address.',
+    error: 'The list of suburbs didn’t load. Check your connection, then come back to this step.',
+    first: 'First place',
+    second: 'Second place, if you have one',
+    none: 'No place',
+  },
+  travel: {
+    title: 'Travel to your places',
+    empty:
+      'Add up to 2 places you need to get to, like work or an English class, to see public transport times from here.',
+    add: 'Add places on step 4',
+    same: '{place} is this suburb',
+    transit: 'About {minutes} minutes to {place} by public transport',
+    walk: 'About {minutes} minutes’ walk to {place}',
+    none: 'No public transport gets you to {place} by 8:30 am',
+    minutes: 'minutes',
+    here: 'Here',
+    noRoute: 'No route',
+    how: {
+      transit: 'By public transport, weekdays by 8:30 am',
+      walk: 'On foot, quicker than public transport',
+      none: 'No public transport gets there by 8:30 am on weekdays',
+      same: 'This is the same suburb',
+    },
+    trip: 'Check at your own time in Google Maps',
+    // read after the link, so a screen reader knows which trip
+    tripMore: 'from {from} to {place}',
+    planFrom: 'Plan another trip from {suburb}',
+    // when no places are picked yet, so there's no first trip to be another to
+    planFirst: 'Plan a trip from {suburb}',
+    noteTitle: 'How we work these out',
+    method:
+      'These are public transport times from the middle of {suburb} to the middle of each place’s suburb, on a Wednesday, arriving by 8:30 am. Your real trip depends on the exact addresses.',
+    check:
+      'Once you’ve found a home on a rental website, check the trip from its address in {google} or the {planner}.',
+    planner: 'Transport Victoria journey planner',
+    source: 'Travel times: worked out by the New Roots data team from public transport timetables.',
+  },
+  availability: {
+    title: 'How often homes come up',
+    // the results cards, short since they're for scanning
+    card: {
+      more: 'More {homes} come up here than in most suburbs',
+      about: 'About as many {homes} come up here as in most suburbs',
+      fewer: 'Fewer {homes} come up here than in most suburbs',
+    },
+    missing: 'Insufficient data on how often {homes} come up here',
+    few: 'Few rentals come up here',
+    verdict: {
+      more: 'More {homes} come up here than in most Melbourne suburbs',
+      about: 'About as many {homes} come up here as in most Melbourne suburbs',
+      fewer: 'Fewer {homes} come up here than in most Melbourne suburbs',
+    },
+    scale: {
+      fewer: 'Fewer than most',
+      about: 'About average',
+      more: 'More than most',
+    },
+    about: 'About {n}',
+    countHere: 'new leases a year for {homes} here',
+    countArea: 'new leases a year for {homes} here, estimated from {area} together',
+    countCouncil: 'new leases a year for {homes} here, estimated from the {area} council area',
+    affordableTile: 'of new {beds} leases in {council} were affordable on Centrelink incomes',
+    past: 'These are past leases, not homes for rent today.',
+    how: 'How we work this out',
+    methodHere:
+      'The rental report counted {count} new leases for {homes} in {suburb} in the year to {period}.',
+    methodArea:
+      'The rental report counts {area} together. They had {count} new leases for {homes} in the year to {period}, which we split evenly across the {shared} suburbs.',
+    methodCouncil:
+      'The rental report has no figure for {suburb} on its own. The {area} council area had {count} new leases for {homes} in the year to {period}, which we split evenly across its {shared} suburbs.',
+    compare:
+      'More or fewer than most compares that number with every Melbourne suburb. Suburbs in the lowest fifth are marked “Few rentals come up here”.',
+    chances:
+      'Where more homes come up, you get more chances to apply. Check rental websites for what’s listed now.',
+    affordableHow:
+      'Affordable means the rent was no more than 30% of the income of a household on Centrelink payments. In the {council} council area, that was {count} of the new {beds} leases.',
+    affordableSource: 'Affordable leases: Homes Victoria Rental Report, {period}.',
+    // non-breaking hyphens, so 1-bedroom never splits at the end of a line
+    beds: '{beds}‑bedroom',
+    bedsFour: '4‑or‑more‑bedroom',
+    source: 'Source: Homes Victoria Rental Report, year to {period}.',
+  },
+  nearbyServices: {
+    title: 'Nearby services',
+    named: '{nearest} is {place}, {how}',
+    unnamed: '{nearest} is {how}',
+    nearest: {
+      pharmacy: 'Nearest pharmacy',
+      gp: 'Nearest GP',
+      servicesAustralia: 'Nearest centre',
+    },
+    walk: 'about {minutes} minutes’ walk ({distance})',
+    underFive: 'under 5 minutes’ walk ({distance})',
+    away: '{distance} away',
+    missing: 'We don’t have a figure for {suburb} yet.',
+    types: {
+      pharmacy: 'Pharmacy',
+      gp: 'GP',
+      servicesAustralia: 'Services Australia centre',
+    },
+    noteTitle: 'How we work these out',
+    method:
+      'Distances are in a straight line from the middle of the suburb. For a walk of up to {limit} minutes, we add a third for the streets in between and walk it at 5 km an hour, rounded to the nearest 5 minutes.',
+    limits:
+      'A busy road, railway or creek can make the real walk longer, so check the route on a map before you rely on it.',
+    healthSource:
+      'Pharmacies and GPs: Geoscience Australia, from the National Health Services Directory, October 2026.',
+    centrelinkSource:
+      'Services Australia centres: Services Australia Office Locations, through the Digital Atlas of Australia, August 2023.',
+  },
+  communityPlaces: {
+    title: 'Libraries and community centres',
+    loading: 'Loading libraries and community centres',
+    error: 'The libraries and community centres didn’t load.',
+    retry: 'Try again',
+    count:
+      'No libraries or community centres in or within {km} of {suburb} | 1 library or community centre in or within {km} of {suburb} | {n} libraries and community centres in or within {km} of {suburb}',
+    none: 'There are no libraries or community centres in {suburb} or within {km} of it.',
+    open: 'See the list',
+    source: 'Places: Vicmap Features of Interest, October 2026.',
+  },
+  rentTrend: {
+    title: 'Rent trend',
+    loading: 'Loading the rent trend',
+    error: 'We couldn’t load the rent trend. Check your connection and try again.',
+    retry: 'Try again',
+    none: 'There’s no five-year rent trend for {suburb} yet. The Homes Victoria Rental Report only lists some suburbs by name, and {suburb} isn’t matched to one.',
+    place: 'the {area} area',
+    up: 'Median rent for a {home} in {place} went up {change} from {from} to {to}.',
+    down: 'Median rent for a {home} in {place} went down {change} from {from} to {to}.',
+    upAll: 'Median rent for all homes in {place} went up {change} from {from} to {to}.',
+    downAll: 'Median rent for all homes in {place} went down {change} from {from} to {to}.',
+    melbourneUp: 'Across Melbourne it went up {change}.',
+    melbourneDown: 'Across Melbourne it went down {change}.',
+    allHomes:
+      'There isn’t a reliable five-year figure for {home} here, so the line is for all homes.',
+    shared:
+      'Homes Victoria counts {suburb} as part of the {area} area, so the line covers more than {suburb}.',
+    melbourne: 'Melbourne',
+    noFigure: 'No figure',
+    table: 'Show the figures',
+    caption: 'Median weekly rent each June in {place}',
+    year: 'Year',
+    means: {
+      title: 'What this means',
+      yearlyUp: 'That’s about {amount} a week more each year, on average.',
+      yearlyDown: 'That’s about {amount} a week less each year, on average.',
+      flat: 'Rent here is about the same as five years ago.',
+      faster:
+        'Rents here have risen faster than across Melbourne, so leave some room in your budget for a rise when your lease is renewed.',
+      slower:
+        'Rents here have risen more slowly than across Melbourne. That can mean smaller rises when a lease is renewed, but it isn’t guaranteed.',
+      same: 'Rents here have risen at about the same pace as across Melbourne.',
+      rights:
+        'In Victoria, rent can usually only go up once every 12 months, with at least 90 days’ written notice. If a rise seems too high, you can ask {cav} for a free rent assessment within 30 days.',
+    },
+    source:
+      'Homes Victoria Rental Report, median rents for new leases over the year to {date}. The Melbourne line is the average of its regions, weighted by new leases.',
   },
   nothingFits: {
     title: 'Nothing fits your budget yet',
-    lead: 'For a {home} on about {budget} a week, no suburb’s median rent fits your budget. Every suburb is still listed below, best match first.',
-    closest: 'Closest options',
-    median: '{home} median {amount} a week',
-    otherWays: 'Other ways forward',
+    lead: 'For a {home} on about {budget} a week, no suburb’s median rent fits yet. Here’s what you can do now, then the suburbs closest to your budget.',
+    jump: 'See the closest options to your budget',
+    now: 'What you can do now',
+    shareTitle: 'Ask about a room in a share house',
     shareHouses:
       'Rooms in share houses aren’t in the rent data, so a settlement worker can help you look.',
-    asrc: 'Asylum Seeker Resource Centre support',
-    allSupport: 'See all support services',
+    shareLink: 'Find housing help',
+    asrcTitle: 'Talk to the Asylum Seeker Resource Centre',
+    asrcBody: 'They help people seeking asylum with housing, food and other everyday needs.',
+    asrc: 'Visit the ASRC website',
+    changeTitle: 'Check your answers',
+    changeBody:
+      'If your income or household has changed, update your answers to see what fits now.',
     change: 'Change my answers',
+    allSupport: 'See all support services',
+    closest: 'Closest options',
+    closestLead:
+      'These suburbs are the nearest to your budget. Every suburb is still listed further down, best match first.',
+    median: '{home} median {amount} a week',
   },
   summary: {
     title: 'Your summary',
@@ -450,21 +888,34 @@ export default {
     budget: 'Budget about {amount} a week',
     ratesFrom: 'Payment rates from {date}.',
     suburbs: 'Your top suburbs',
-    yourPicks: 'These are the suburbs you chose. Add or remove suburbs from your results.',
-    topThree: 'These are your top three. Add or remove suburbs from your results.',
+    yourPicks:
+      'These are the suburbs you chose, up to {max}. Add or remove suburbs from your results.',
+    topThree:
+      'These are your top three. Your summary holds up to {max}, so you can add more from your results.',
+    closestThree:
+      'Nothing fits your budget yet, so these are the three suburbs closest to it. Your summary holds up to {max}.',
     noSuburbs: 'No suburb fits this budget yet. A settlement worker can help you look.',
-    noPicks: 'You’ve removed every suburb. Add up to three from your results.',
+    noPicks: 'You’ve removed every suburb. Add up to {max} from your results.',
     primary: 'Primary school {distance}',
     secondary: 'Secondary school {distance}',
     englishClass: 'English class {distance}',
+    rentEstimated: '{amount} a week, estimated',
+    schools: 'Schools: {list}',
+    primaryShort: 'primary {distance}',
+    secondaryShort: 'secondary {distance}',
+    estimateNote:
+      'Estimated rents come from the council area or nearby suburbs, where the Rental Report has no reliable figure for that suburb.',
     nextSteps: 'Next steps',
-    step1: 'Search these suburbs on {realestate} or {domain}',
+    step1: 'Check current listings for these suburbs on {realestate} or {domain}',
     step2: 'Ask your caseworker about bond loans',
+    stepApply: 'Get your ID and proof of income ready, like Centrelink letters',
     step3: 'Check school zones on {findMySchool}',
+    stepTrip: 'Check the trip from each home’s address in {google} or the {planner}',
     privacy: 'No names, addresses or visa details are included.',
     print: 'Print or save as PDF',
     back: 'Back to results',
     made: 'Made with New Roots on {date}.',
+    dataLine: 'Data updated {date}.',
   },
   privacy: {
     title: 'Privacy',
@@ -476,15 +927,21 @@ export default {
     never: 'We never ask for your name, address, phone number, email, visa or Centrelink details.',
     whereHeading: 'Where your answers go',
     where:
-      'Your answers stay in this browser tab. They aren’t saved to your phone and they aren’t sent to us. Closing or refreshing the tab clears them, and so does Clear my details.',
+      'Your answers stay in this browser tab and aren’t sent to us. Closing or refreshing the tab clears them, unless you choose Save. Clear my details always clears them.',
+    savedHeading: 'If you choose Save',
+    saved:
+      'Your answers, your summary and your language are kept in this browser on this device, and nowhere else. Select Save again or choose Clear my details to remove them straight away. If you don’t come back for 30 days, they’re removed.',
+    themeHeading: 'Your theme',
+    theme:
+      'The theme and map colours you choose are always kept in this browser, even without Save, so you don’t have to choose them again after a refresh. They say nothing about you, so Clear my details leaves them as they are.',
     trackingHeading: 'No accounts or tracking',
     tracking:
       'There are no accounts, no analytics and no advertising. We don’t use cookies to follow you.',
     mapHeading: 'The street map',
     map: 'The map shows suburb shapes without loading anything from other websites. If you turn on Street map, map pictures load from OpenStreetMap. Like any website, they can see your device’s internet address and that the request came from New Roots.',
-    sharedHeading: 'If you share a phone',
+    sharedHeading: 'If you share a phone or computer',
     shared:
-      'When you finish, choose Clear my details or close the tab. A printed or saved summary has no names, addresses or visa details.',
+      'When you finish, choose Clear my details or close the tab, and don’t use Save. A printed or saved summary has no names, addresses or visa details.',
     hostingHeading: 'Our hosting',
     hosting:
       'Like any website, the service that hosts New Roots may keep short technical records of visits, such as the time and the device’s internet address. Those records never include your answers.',
@@ -501,13 +958,38 @@ export default {
       'If you only earn a wage, we use 30% of it and don’t add rent assistance. Many people seeking asylum can’t get Centrelink, so this keeps the budget honest.',
     rankHeading: 'How we rank suburbs',
     rank1:
-      'Each suburb gets a score out of 100 for seven topics: budget fit, schools and English classes, doctors and hospitals, public transport, language community, community places and reported crime.',
+      'Each suburb gets a score out of 100 for eight topics: budget fit, schools and English classes, doctors and hospitals, nearby services, public transport, language community, community places and reported crime. If you add places you need to get to, travel time to them is a ninth.',
     rank2:
       'You choose how much each topic matters. Budget fit always counts most, and reported crime starts at Not important.',
     rank3:
-      'Budget fit drops sharply once rent goes past 30% of income. If you’d take a flat or a house, each suburb uses whichever is cheaper. Where the Rental Report has no figure for a suburb, we use its council area’s median, or nearby suburbs, and mark the rent as an estimate.',
+      'Budget fit drops sharply once rent goes past 30% of income. If you’d take a flat or a house, each suburb uses whichever is cheaper. Where the Rental Report has no figure for a suburb, we use its council area’s median, or nearby suburbs, and mark the rent as an estimate. We also use the council figure when a suburb’s own is far below it or comes from very few leases, since community housing can pull a median down.',
     rank4:
       'Suburbs within your budget come first, then suburbs where rent is up to 35% of income. Every other suburb is still listed after them, marked Above budget or No rent figure yet. Your language community changes the order but never hides a suburb.',
+    coverageHeading: 'What New Roots covers',
+    coverage1:
+      'New Roots covers suburbs across Greater Melbourne only. It doesn’t include regional Victoria or other states yet.',
+    coverage2:
+      'It shows areas worth searching, not homes for rent. Once you’ve chosen suburbs, you’ll still need to search listings and apply for a home.',
+    updatesHeading: 'How up to date it is',
+    updated: 'We last updated the data on {date}.',
+    schedule: {
+      rents: 'Rents: every quarter, when Homes Victoria publishes the Rental Report.',
+      payments: 'Centrelink payment rates: each March and September, when the rates change.',
+      census: 'Languages spoken at home: from the Census, which runs every five years.',
+      places:
+        'Schools, English classes, doctors, pharmacies, Services Australia centres, public transport and crime figures: we check for new versions every quarter.',
+    },
+    disclaimerHeading: 'A starting point, not the only source',
+    disclaimer1:
+      'Figures are averages for a whole suburb, and rents are medians from past leases. They can’t tell you about one street or home, or what’s for rent today.',
+    disclaimer2:
+      'Before you decide, check current listings, ask Centrelink what you’ll get, and talk to a settlement worker or caseworker.',
+    updates: {
+      quarterly: 'We update it every quarter',
+      twiceYearly: 'We update it each March and September',
+      census: 'We update it with each Census, every five years',
+      checkedQuarterly: 'We check for a new version every quarter',
+    },
     dataHeading: 'Where the data comes from',
     dataLead:
       'Every source is openly licensed. We don’t copy data from websites without permission.',
@@ -515,13 +997,16 @@ export default {
     byHand: 'Entered by hand from the published list',
     datasets: {
       rentalReport:
-        'Median weekly rents for each suburb and home type, and for each council area where a suburb has no figure of its own.',
+        'Median weekly rents and how many homes were newly leased, for each suburb and home type, and for each council area where a suburb has no figure of its own.',
+      affordableLettings:
+        'The share of each council area’s new leases that were affordable for households on Centrelink incomes.',
       paymentRates: 'Centrelink payment and Rent Assistance rates for the budget.',
       census: 'Languages spoken at home and population for each suburb.',
       boundaries: 'Suburb shapes for the map.',
       vicmap:
-        'Distance to the nearest primary and secondary school, and community places such as community centres, neighbourhood houses and halls.',
-      health: 'Distance to the nearest GP and hospital.',
+        'Distance to the nearest primary and secondary school, and community places such as libraries, community centres, neighbourhood houses and halls. Also the places you can show on the map.',
+      health: 'Distance to the nearest GP, hospital and pharmacy.',
+      servicesAustralia: 'Distance to the nearest Services Australia centre.',
       transport: 'Bus and tram stops, and distance to the nearest train station.',
       amep: 'Where free English classes are held.',
       crime: 'Reported crime for each suburb. Only counted if you choose.',
@@ -533,29 +1018,83 @@ export default {
     emergency: 'In an emergency, call 000 for police, fire or ambulance.',
     interpreter:
       'Need an interpreter? Call TIS National on 131 450 and ask them to connect you to any service here. Most TIS calls are free for you.',
-    filterLabel: 'Show services for',
+    filterLabel: 'What do you need help with?',
     all: 'Everything',
+    allTitle: 'Every service',
+    allHint: 'Every service we list, for any need',
+    changeNeed: 'Choose a different need',
     asylumOnly: 'Open to people seeking asylum',
     count: 'Showing {n} service | Showing {n} services',
     call: 'Call {phone}',
     website: 'Website',
     websiteFor: 'for {service}',
     checked: 'Phone numbers and links checked {date}. Services can change, so check with them too.',
+    checkedOn: 'Details checked {date}',
+    moreHeading: 'Can’t find what you need?',
+    moreBody:
+      'Ask Izzy lists thousands of free services across Australia, like food, shelter and health care. You can search near any suburb.',
+    moreLink: 'Search Ask Izzy',
+    moreLinkNeed: 'Search Ask Izzy for {need}',
     notPartOf: 'New Roots isn’t part of any of these services.',
     categories: {
       urgent: 'Urgent help',
       housing: 'Housing',
-      settlement: 'Settling in',
+      food: 'Food and everyday needs',
+      money: 'Money and Centrelink',
       legal: 'Legal and visas',
       health: 'Health and wellbeing',
+      settlement: 'Settling in',
       english: 'English and school',
-      money: 'Money and food',
+      work: 'Work and training',
+    },
+    categoryHints: {
+      urgent: 'Danger, violence or nowhere to sleep',
+      housing: 'Renting, bonds and your rights',
+      food: 'Food, vouchers and bills',
+      money: 'Payments and debt help',
+      legal: 'Visas and legal advice',
+      health: 'Doctors, counselling and trauma',
+      settlement: 'Settlement help and interpreters',
+      english: 'English classes and school',
+      work: 'Finding work and training',
     },
     hours: {
       always: '24 hours, every day',
       refugeeLegal: 'Advice line: Wednesday and Friday, 10am to 2pm',
       legalAid: 'Monday to Friday, 8am to 6pm',
       servicesAustralia: 'Monday to Friday, 8am to 5pm',
+      salvos: 'Monday to Friday, 9am to 4pm',
+      debtHelpline: 'Monday to Friday, 9:30am to 4:30pm',
+    },
+    who: 'For {audience}',
+    costIs: 'Cost: {cost}',
+    audience: {
+      anyone: 'anyone',
+      violenceVic: 'anyone in Victoria affected by family or domestic violence',
+      violence: 'anyone affected by sexual, domestic or family violence',
+      homeless: 'anyone homeless, at risk of losing their home or escaping family violence',
+      interpreter: 'anyone who needs an interpreter',
+      renters: 'renters in Victoria',
+      bond: 'renters on a low income who can’t pay a bond any other way',
+      newArrivals: 'refugees, people seeking asylum and newly arrived migrants',
+      seekingAsylum: 'people seeking asylum, including people on protection visas',
+      refugeeLegal: 'people seeking asylum, refugees and migrants who can’t pay a lawyer',
+      victorians: 'anyone in Victoria',
+      trauma: 'people from refugee backgrounds who lived through torture or trauma',
+      littleEnglish: 'people aged 15 and over who speak little or no English',
+      families: 'families with children from birth to school age',
+      struggling: 'anyone who needs help with food or bills',
+      debt: 'anyone struggling with bills or debt',
+      refugeePayments: 'refugees, humanitarian entrants and people seeking asylum',
+      jobseekers: 'people looking for work in Victoria',
+      centrelink: 'anyone who wants to talk to Centrelink in their language',
+    },
+    cost: {
+      free: 'Free',
+      usuallyFree: 'Usually free, because the service you’re calling pays',
+      bondLoan: 'No interest. You only pay back any part of the bond your landlord keeps',
+      freeIfEligible: 'Free if you’re eligible',
+      freeInfo: 'Free information for anyone, and free advice if you’re eligible',
     },
     visa: {
       permanentOnly: 'For permanent residents only',
@@ -584,8 +1123,53 @@ export default {
         'Talk to a nurse about a health worry, any time. Called NURSE-ON-CALL in Victoria.',
       amep: 'Free English classes for eligible migrants and refugees, with free childcare while you study.',
       findMySchool: 'Check which government school zone an address is in.',
+      supportedPlaygroups:
+        'Free sessions for families with children from birth to school age, led by a trained facilitator. Ask your Maternal and Child Health nurse or local council to find one near you.',
       servicesAustralia: 'Talk to Centrelink in your language about payments.',
+      vinnies:
+        'Food, vouchers and help with bills for anyone who is struggling. Give your postcode and they’ll connect you to local volunteers.',
+      salvos:
+        'Emergency relief, such as food vouchers and help with bills, after a short assessment over the phone.',
+      debtHelpline:
+        'Free, confidential help from a financial counsellor if you’re struggling with bills or debt.',
+      refugeePayments:
+        'Which Centrelink payments refugees and people seeking asylum may be able to get, with information in many languages.',
+      jobsVictoria: 'Free help to find work, from matching you with jobs to support from a mentor.',
     },
+  },
+  accessibility: {
+    title: 'Accessibility',
+    lead: 'New Roots is built to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA, so it works on a phone, with a keyboard or with a screen reader.',
+    contrastHeading: 'Colours and contrast',
+    contrast:
+      'Choose Default for the New Roots colours, Dark for light text on a dark background, or High contrast for black text on white with blue links and a black edge on every shape. High contrast meets the stricter AAA level, and turns on by itself if your phone is set to increase contrast. Your choice stays after a refresh, so you only need to make it once on each device.',
+    mapContrast:
+      'The map has its own High contrast switch, which changes only the map. Suburbs run from white through yellow, teal and blue to black as the match gets better. Every edge is a black line with white either side, so it stands out at 5:1 or more against any colour.',
+    doneHeading: 'What we’ve done',
+    done1:
+      'Text has at least 4.5 to 1 contrast with its background, and buttons, fields and focus outlines have at least 3 to 1.',
+    done2: 'Every button and option is at least 48 pixels tall, twice the size WCAG 2.2 asks for.',
+    done3:
+      'Body text is 16 pixels, typing in a form field is 18, and text outside the map is never smaller than 14.',
+    done4:
+      'Colour never carries meaning on its own. Budget labels pair an icon with words, and the list has every suburb and score the map shows.',
+    done5:
+      'Everything works with a keyboard, and screen readers are told when a page or a result changes.',
+    done6:
+      'Pages fit screens from 320 pixels wide without sideways scrolling, and still work with text made twice as large.',
+    testedHeading: 'How we check',
+    tested:
+      'Before each release, we run automated accessibility checks on every page and measure the contrast of every colour pair. We last checked in November 2026.',
+    limitsHeading: 'Where we fall short',
+    limit1:
+      'Neighbouring colours on the map can be hard to tell apart. Turn on the map’s High contrast colours, or use the list, which has the same suburbs and scores.',
+    limit2:
+      'Map labels are small when the map is zoomed out. Zoom in, or choose a suburb from the list under the map.',
+    limit3:
+      'Languages other than English are translated automatically, so some words may be wrong. For an interpreter, call TIS National on 131 450.',
+    helpHeading: 'Need help using New Roots?',
+    help: 'A settlement worker or caseworker can go through New Roots with you, and TIS National can interpret for free on most calls.',
+    helpLink: 'See support services',
   },
   notFound: {
     title: 'Page not found',

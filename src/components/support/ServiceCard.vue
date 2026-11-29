@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useI18n } from 'vue-i18n'
-import { Clock, Info, Phone } from '@lucide/vue'
+import { CalendarCheck, CircleDollarSign, Clock, Info, Phone, Users } from '@lucide/vue'
 import type { SupportService } from '@/data/support-services'
 import ExternalLink from '@/components/ui/ExternalLink.vue'
 
@@ -8,7 +8,8 @@ import ExternalLink from '@/components/ui/ExternalLink.vue'
    of these the phone is how you get help. the number shows on the button so
    it can be read out or dialled from another phone */
 
-defineProps<{ service: SupportService }>()
+// checked is when we last confirmed the number and link (US 3.3)
+defineProps<{ service: SupportService; checked?: string }>()
 const { t } = useI18n()
 </script>
 
@@ -17,6 +18,14 @@ const { t } = useI18n()
     <div class="service__body">
       <h3 :id="`service-${service.id}`" class="service__name">{{ service.name }}</h3>
       <p class="service__detail">{{ t(`support.services.${service.id}`) }}</p>
+      <p class="service__meta">
+        <Users :size="16" aria-hidden="true" />
+        {{ t('support.who', { audience: t(`support.audience.${service.audience}`) }) }}
+      </p>
+      <p class="service__meta">
+        <CircleDollarSign :size="16" aria-hidden="true" />
+        {{ t('support.costIs', { cost: t(`support.cost.${service.cost}`) }) }}
+      </p>
       <p v-if="service.hours" class="service__meta">
         <Clock :size="16" aria-hidden="true" />
         {{ t(`support.hours.${service.hours}`) }}
@@ -25,11 +34,15 @@ const { t } = useI18n()
         <Info :size="16" aria-hidden="true" />
         {{ t(`support.visa.${service.visaNote}`) }}
       </p>
+      <p v-if="checked" class="service__meta">
+        <CalendarCheck :size="16" aria-hidden="true" />
+        {{ t('support.checkedOn', { date: checked }) }}
+      </p>
     </div>
     <div class="service__actions">
       <a v-if="service.phone" :href="`tel:${service.tel}`" class="btn btn--primary service__call">
         <Phone :size="18" aria-hidden="true" />
-        {{ t('support.call', { phone: service.phone }) }}
+        {{ t('support.call', { phone: service.phone.replace(/ /g, '\u00a0') }) }}
       </a>
       <ExternalLink v-if="service.url" :href="service.url" class="service__website">
         {{ t('support.website') }}
@@ -69,6 +82,13 @@ const { t } = useI18n()
   font-weight: 600;
 }
 
+/* icons keep their size and sit on the first line when the text wraps */
+.service__meta svg {
+  flex: none;
+  align-self: flex-start;
+  margin-top: 0.2em;
+}
+
 .service__meta--visa {
   color: var(--nr-rust);
 }
@@ -80,8 +100,9 @@ const { t } = useI18n()
   gap: 0.25rem;
 }
 
+/* the number never splits across lines, but longer languages can wrap the words */
 .service__call {
-  white-space: nowrap;
+  text-align: center;
 }
 
 .service__website {

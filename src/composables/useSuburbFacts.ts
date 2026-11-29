@@ -2,9 +2,12 @@ import { computed, type Component } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { BookOpen, GraduationCap, School } from '@lucide/vue'
 import { useAnswersStore } from '@/stores/answers'
+import { useResultsStore } from '@/stores/results'
+import { availabilityFor, rentHomeOf } from '@/services/availability'
 import { useFormat } from '@/composables/useFormat'
 import { useLanguageName } from '@/composables/useLanguageName'
-import { languageShare, metricValue, type SuburbResult } from '@/services/results'
+import { cleanName, languageShare, metricValue, type SuburbResult } from '@/services/results'
+import { travelMetric, type TripKind } from '@/services/travel'
 import type { HomeLabel } from '@/types'
 import type { MapData } from '@/types/scoring'
 
@@ -12,8 +15,9 @@ import type { MapData } from '@/types/scoring'
 // the three never disagree about what a figure says
 export function useSuburbFacts() {
   const answers = useAnswersStore()
+  const results = useResultsStore()
   const languageName = useLanguageName()
-  const { t } = useI18n()
+  const { t, locale } = useI18n()
   const { money, km, percent, home } = useFormat()
 
   // the home the rent figures describe
@@ -41,10 +45,30 @@ export function useSuburbFacts() {
 
   // the rent figure's own column, for "does well" on the details page
   function rentMetricFor(suburb: SuburbResult): string {
-    const type = suburb.row.selected_home
-    return rentHome.value.type === 'either' && type
-      ? `rent_${rentHome.value.bedrooms}br_${type}`
-      : answers.home.rentMetric
+    return rentHomeOf(suburb.row.selected_home, rentHome.value, answers.home.rentMetric)
+  }
+
+  // US 2.5, how many homes like theirs were newly leased, for the same home
+  // the rent figures describe. null until the file's loaded
+  function availabilityOf(suburb: SuburbResult) {
+    const file = results.availability
+    if (!file) return null
+    return availabilityFor(file, suburb.id, rentMetricFor(suburb))
+  }
+
+  // the card says how this suburb compares, the number is on the suburb page.
+  // a flagged suburb gets the few rentals tag above this line
+  function availabilityLine(suburb: SuburbResult): string | null {
+    if (!results.availability) return null
+    const label = homeFor(suburb)
+    const homes = t(`homesMany.${label.type}`, { beds: label.bedrooms })
+    const found = availabilityOf(suburb)
+    if (!found) return t('availability.missing', { homes })
+    return t(`availability.card.${found.band}`, { homes })
+  }
+
+  function list(names: string[]) {
+    return new Intl.ListFormat(locale.value, { type: 'conjunction' }).format(names)
   }
 
   function rentLine(suburb: SuburbResult): string | null {
@@ -101,7 +125,33 @@ export function useSuburbFacts() {
     return facts
   }
 
+  // US 4.2, the travel time to each place they picked, for the card and the
+  // suburb page. rounded to 5 minutes, since they're suburb to suburb
+  function travelLines(suburb: SuburbResult, data: MapData) {
+    const names = new Map(data.obt.map((row) => [row.suburb_id, cleanName(row.suburb_name)]))
+    return answers.places.map((id, index) => {
+      const metric = travelMetric(index)
+      const place = names.get(id) ?? id
+      const kind = (suburb.obt?.[`${metric}_kind`] ?? 'none') as TripKind
+      const raw = metricValue(suburb.obt, metric)
+      const minutes = raw === null ? null : Math.max(5, Math.round(raw / 5) * 5)
+      let text: string
+      if (kind === 'same') text = t('travel.same', { place })
+      else if (kind === 'transit' && minutes !== null)
+        text = t('travel.transit', { place, minutes })
+      // a walk of over an hour isn't a way to get there
+      else if (kind === 'walk' && minutes !== null && minutes <= 60)
+        text = t('travel.walk', { place, minutes })
+      else text = t('travel.none', { place })
+      return { key: id, place, kind, minutes, text }
+    })
+  }
+
   return {
+    availabilityOf,
+    availabilityLine,
+    list,
+    travelLines,
     rentHome,
     schoolMetrics,
     homeFor,

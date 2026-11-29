@@ -15,7 +15,12 @@ export interface ScoreRequest {
   dwelling_type: 'house' | 'flat' | 'both'
   // weekly, rent assistance and the energy supplement included
   income: number
-  topic_importance: Record<TopicName, ImportanceLevel>
+  topic_importance: Record<Exclude<TopicName, 'Commute'>, ImportanceLevel> & {
+    Commute?: ImportanceLevel
+  }
+  // suburb ids of the places they need to get to (US 4.2). app only, the
+  // scoring module doesn't know about them
+  key_places?: string[]
 }
 
 export interface ResultRow {
@@ -27,10 +32,12 @@ export interface ResultRow {
   affordability_cap: number | null
   education_score: number | null
   healthcare_score: number | null
+  essentials_score: number | null
   safety_score: number | null
   transport_score: number | null
   language_score: number | null
   community_score: number | null
+  commute_score: number | null
   overall_score: number | null
   overall_rank: number | null
   // which home the rent is for. Either uses whichever is cheaper in each suburb
@@ -127,4 +134,27 @@ export interface AppData {
   languageLabels: Record<string, string>
   // each suburb's average community places score
   community: Record<string, number | null>
+  // rents the export swapped for the council figure (scripts/rent_outliers.py),
+  // with Gold's own figure, so the parity test can score what the module scored
+  rentOverrides?: RentOverride[]
+}
+
+export interface RentOverride {
+  suburb_id: string
+  // the rent column without rent_, like 1br_flat
+  home: string
+  // Gold's figure, score, rank and where Gold's figure came from
+  own: number
+  ownScore: number | null
+  ownRanking: number | null
+  ownMethod: string
+  // the figure the app uses instead
+  used: number
+  // new leases a year behind Gold's figure, where known
+  leases: number | null
+  reason:
+    | 'far below council'
+    | 'few leases'
+    | 'copied a swapped figure'
+    | 'council figure from few leases'
 }
